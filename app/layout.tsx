@@ -1,8 +1,10 @@
+
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
-import SearchBar from "@/components/SearchBar"
-import Pagination from "@/components/Pagination"
+import Navbar from "@/components/NavBar";
+import { GenreProvider } from "@/context/GenreContext";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,19 +21,19 @@ export const metadata: Metadata = {
   description: "Search and rate your favorite movies",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({children,}: Readonly<{children: React.ReactNode}>) {
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <SearchBar />
-        {children}
-        <Pagination />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 ">
+          <Navbar/>
+          <GenreProvider>
+            {children}
+          </GenreProvider>
+          
+        </div>
       </body>
     </html>
   )
