@@ -1,6 +1,6 @@
 "use client"
 import MovieCard from "@/components/MovieCard"
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useState, useCallback, Suspense } from "react"
 import { useSearchParams, useRouter, usePathname } from "next/navigation"
 import { Alert, message as antMessage, Spin } from "antd"
 import Pagination from "@/components/Pagination"
@@ -18,7 +18,7 @@ interface Movie {
 
 }
 
-export default function Home() {
+function HomeContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -204,5 +204,18 @@ export default function Home() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={
+      <div className="flex flex-col justify-center items-center p-20 gap-4">
+        <Spin size="large" />
+        <span className="text-gray-500">Loading movies...</span>
+      </div>
+    }>
+      <HomeContent />
+    </Suspense>
   )
 }
