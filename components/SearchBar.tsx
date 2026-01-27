@@ -17,7 +17,7 @@ export default function SearchBar() {
   const debouncedSearch = useMemo(
     () =>
       debounce((value: string) => {
-        const params = new URLSearchParams(searchParamsRef.current.toString())
+        const params = new URLSearchParams(window.location.search)
         if (value) {
           params.set('query', value)
         } else {
